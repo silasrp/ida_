@@ -1,0 +1,85 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IDA.LogAggregator.Contracts", "IDA-logAggregator-src\IDA.LogAggregator.Contracts\IDA.LogAggregator.Contracts.csproj", "{5EB5B07F-B46F-49B0-A896-92A96711725A}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "IDA-logAggregator-infra", "IDA-logAggregator-infra", "{620FBA5F-ED3D-4802-9C86-2610D0393E56}"
+	ProjectSection(SolutionItems) = preProject
+		IDA-logAggregator-infra\docker-compose.yml = IDA-logAggregator-infra\docker-compose.yml
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "logstash", "logstash", "{CDEDC2BD-494E-4B32-B015-BB7EB20A5282}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ingest", "ingest", "{DD8D2CC4-A1C3-477A-8023-0F3411626D5B}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "processing", "processing", "{4565AECF-720A-4CA4-A361-8C3FD5786B1F}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "pipeline", "pipeline", "{EF1FFF09-6D13-46AB-A91F-28B9037C3DF3}"
+	ProjectSection(SolutionItems) = preProject
+		IDA-logAggregator-infra\logstash\ingest\pipeline\logstash.conf = IDA-logAggregator-infra\logstash\ingest\pipeline\logstash.conf
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "config", "config", "{F74FC366-0E73-4CB6-97AA-7E8942489B31}"
+	ProjectSection(SolutionItems) = preProject
+		IDA-logAggregator-infra\logstash\processing\config\logstash.yml = IDA-logAggregator-infra\logstash\processing\config\logstash.yml
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "pipeline", "pipeline", "{BBA801DD-B915-4310-B858-83FEE5D2D947}"
+	ProjectSection(SolutionItems) = preProject
+		IDA-logAggregator-infra\logstash\processing\pipeline\logstash.conf = IDA-logAggregator-infra\logstash\processing\pipeline\logstash.conf
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "filebeat", "filebeat", "{DCBD5A10-D96E-4A39-BF69-DB7D7741AA41}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "windows", "windows", "{A426BE46-24DF-4327-A94E-DE4E4C2ABB79}"
+	ProjectSection(SolutionItems) = preProject
+		IDA-logAggregator-infra\filebeat\windows\filebeat.yml = IDA-logAggregator-infra\filebeat\windows\filebeat.yml
+	EndProjectSection
+EndProject
+Project("{888888A0-9F3D-457C-B088-3A5042F75D52}") = "IDAAIAgent", "IDAAIAgent\IDAAIAgent.pyproj", "{9C7D7701-6632-4A49-91DC-2172F8138F69}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IDA.AIProcessed.Log.Api", "IDA.AIProcessed.Log.Api\IDA.AIProcessed.Log.Api.csproj", "{8C7866F3-1585-4B66-AF70-DEEE818D53DF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IDAEsDummyDataGenerator", "IDAEsDummyDataGenerator\IDAEsDummyDataGenerator.csproj", "{A9C75AA7-7F52-4616-B0CB-92E03647211D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5EB5B07F-B46F-49B0-A896-92A96711725A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5EB5B07F-B46F-49B0-A896-92A96711725A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5EB5B07F-B46F-49B0-A896-92A96711725A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5EB5B07F-B46F-49B0-A896-92A96711725A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9C7D7701-6632-4A49-91DC-2172F8138F69}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9C7D7701-6632-4A49-91DC-2172F8138F69}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8C7866F3-1585-4B66-AF70-DEEE818D53DF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8C7866F3-1585-4B66-AF70-DEEE818D53DF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8C7866F3-1585-4B66-AF70-DEEE818D53DF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8C7866F3-1585-4B66-AF70-DEEE818D53DF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A9C75AA7-7F52-4616-B0CB-92E03647211D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A9C75AA7-7F52-4616-B0CB-92E03647211D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A9C75AA7-7F52-4616-B0CB-92E03647211D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A9C75AA7-7F52-4616-B0CB-92E03647211D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{CDEDC2BD-494E-4B32-B015-BB7EB20A5282} = {620FBA5F-ED3D-4802-9C86-2610D0393E56}
+		{DD8D2CC4-A1C3-477A-8023-0F3411626D5B} = {CDEDC2BD-494E-4B32-B015-BB7EB20A5282}
+		{4565AECF-720A-4CA4-A361-8C3FD5786B1F} = {CDEDC2BD-494E-4B32-B015-BB7EB20A5282}
+		{EF1FFF09-6D13-46AB-A91F-28B9037C3DF3} = {DD8D2CC4-A1C3-477A-8023-0F3411626D5B}
+		{F74FC366-0E73-4CB6-97AA-7E8942489B31} = {4565AECF-720A-4CA4-A361-8C3FD5786B1F}
+		{BBA801DD-B915-4310-B858-83FEE5D2D947} = {4565AECF-720A-4CA4-A361-8C3FD5786B1F}
+		{DCBD5A10-D96E-4A39-BF69-DB7D7741AA41} = {620FBA5F-ED3D-4802-9C86-2610D0393E56}
+		{A426BE46-24DF-4327-A94E-DE4E4C2ABB79} = {DCBD5A10-D96E-4A39-BF69-DB7D7741AA41}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		        SolutionGuid = {1BB8A8E0-D1E3-4AB8-9E36-FAD3C6B9B175}
+		SolutionGuid = {996BDF41-E08E-46A6-977E-624028068238}
+	EndGlobalSection
+EndGlobal

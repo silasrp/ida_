@@ -1,0 +1,24 @@
+**/bin/
+**/obj/
+.vs/
+node_modules/
+pharus-logAggregator-web/pharus-dashboard/dist/
+*.user
+*.suo
+
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# ------------------------------------
+# Application logs
+# ------------------------------------
+logs/
+*.log
+
+# ------------------------------------
+# ASP.NET Core / React build output
+# ------------------------------------
+wwwroot/

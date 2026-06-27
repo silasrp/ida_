@@ -1,0 +1,20 @@
+{
+    "Nuget": "false", 
+    "MSI": "true", 
+    "Zip": "false", 
+    "UDeployApplicationName": "uDeployApplicationName", 
+    "UDeployComponentName": "uDeployComponent", 
+    "UDeployProcessName": "uDeployProcessName", 
+    "UDeployArtifactToDeploy": "{{repo_slug}}",  
+    "UseMSBuildToRestore": "false", 
+    "UseNugetAndMSBuildRestore": "false", 
+    "Notify": "<<emails_comma_separated>>", 
+    "groupId": "com.mfs.{{project_key}}", 
+    "artifactId": "{{repo_slug}}", 
+    "SetupProject": "setup_project", 
+    "NexusUploadFilePath": "<<.MSI file path on server directory relative to root folder in solution file>>", 
+    "ZipFileName": "ZipFileNameToPutDLLsFromZipDir", 
+    "ZipDirName": "DllsToZip", 
+    "FilestoDeploy": "CommaSepratedDllsToZipFromZipDirName", 
+    "CustTagName" : "PilotRelease"  
+}

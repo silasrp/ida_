@@ -1,0 +1,6 @@
+@IDA.AIProcessed.Log.Api_HostAddress = https://localhost:7117
+
+GET {{IDA.AIProcessed.Log.Api_HostAddress}}/api/dashboard
+Accept: application/json
+
+###

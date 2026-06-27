@@ -1,0 +1,3 @@
+# Ensure events are processed in order for the aggregate filter
+pipeline.workers: 1
+pipeline.ordered: auto

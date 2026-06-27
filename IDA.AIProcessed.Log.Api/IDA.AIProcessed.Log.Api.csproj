@@ -1,0 +1,88 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>  
+
+
+	<!-- ✅ Required for Windows Service -->
+	<OutputType>Exe</OutputType>
+	<UseWindowsService>true</UseWindowsService>
+	</PropertyGroup>
+
+
+	<!-- =========================
+       ✅ NUGET PACKAGES
+       ========================= -->
+
+	<ItemGroup>
+    <PackageReference Include="Elastic.Clients.Elasticsearch" Version="8.15.6" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="10.0.7" />
+    <PackageReference Include="Serilog.AspNetCore" Version="10.0.0" />
+    <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+	 <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+	 <!--<PackageReference Include="Swashbuckle.AspNetCore.Annotations" Version="10.1.7" />-->
+  </ItemGroup>
+
+	<!-- =========================================
+       ✅ REACT (VITE) CONFIG
+       ========================================= -->
+	<PropertyGroup>
+		<SpaRoot>ClientApp\</SpaRoot>
+		<SpaDist>$(SpaRoot)dist\</SpaDist>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Folder Include="ClientApp\" />
+	</ItemGroup>
+
+	<!-- =========================================
+       ✅ ENSURE NODE IS INSTALLED
+       ========================================= -->
+	<Target Name="EnsureNodeInstalled" BeforeTargets="Build">
+		<Exec Command="node --version" ContinueOnError="true">
+			<Output TaskParameter="ExitCode" PropertyName="NodeExitCode" />
+		</Exec>
+
+		<Error
+		  Condition="'$(NodeExitCode)' != '0'"
+		  Text="Node.js is required to build the React UI." />
+	</Target>
+
+	<!-- =========================================
+       ✅ BUILD REACT APP
+       ========================================= -->
+	<Target Name="BuildReactApp" BeforeTargets="Publish">
+		<Message Text="📦 Installing React dependencies..." Importance="high" />
+		<Exec WorkingDirectory="$(SpaRoot)" Command="npm install" />
+
+		<Message Text="⚙️ Building React (Vite) app..." Importance="high" />
+		<Exec WorkingDirectory="$(SpaRoot)" Command="npm run build" />
+	</Target>
+
+	<!-- =========================================
+       ✅ COPY REACT BUILD INTO WWWROOT (CRITICAL)
+       ========================================= -->
+	<ItemGroup>
+		<ReactDistFiles Include="$(SpaDist)**\*" />
+	</ItemGroup>
+
+	<Target Name="CopyReactToWwwroot"
+			AfterTargets="BuildReactApp"
+			BeforeTargets="ComputeFilesToPublish">
+
+		<Message Text="📁 Copying React build into wwwroot..." Importance="high" />
+
+		<RemoveDir Directories="wwwroot" />
+		<MakeDir Directories="wwwroot" />
+
+		<Copy
+		  SourceFiles="@(ReactDistFiles)"
+		  DestinationFolder="wwwroot\%(RecursiveDir)"
+		  SkipUnchangedFiles="true" />
+	</Target>
+
+</Project>
+

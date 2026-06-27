@@ -1,0 +1,42 @@
+﻿
+# Filebeat (Windows) - CRD/CharlesRiver style application logs (plaintext)
+# Update output.logstash.hosts to point to your Logstash ingest node.
+
+filebeat.inputs:
+  - type: filestream
+    id: crd-app-logs
+    enabled: true
+    paths:
+      - C:/CharlesRiver/**/Client/logs/*.log
+      - C:/CharlesRiver/**/client/logs/*.log
+      - C:/logs/app/*.log
+      - C:/logs/app/*.txt
+
+    parsers:
+      - multiline:
+          # New event starts with either header/separator or a timestamp
+          pattern: '^(={5,}|\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2},\d{3})'
+          negate: true
+          match: after
+          max_lines: 2000
+          timeout: 5s
+
+    fields_under_root: true
+    fields:
+      source_type: app
+      app_name: crd
+      log_format: crd_text
+
+processors:
+  - add_host_metadata: ~
+  - add_fields:
+      target: IDA
+      fields:
+        env: dev
+        pipeline: crd-app
+
+output.logstash:
+  hosts: ["LOGSTASH_INGEST_HOST:5044"]
+
+logging.level: info
+

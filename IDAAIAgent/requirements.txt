@@ -1,0 +1,4 @@
+pywin32
+elasticsearch>=8,<9
+openai>=1.0.0
+requests
