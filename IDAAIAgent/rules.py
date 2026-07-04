@@ -1,3 +1,5 @@
+# This was fine for prototyping, but it is a very rigid approach and not intelligent. 
+# We should consider using a more advanced approach, such as a machine learning model or a rule-based system that can adapt to new patterns and contexts.
 def classify(message: str):
     msg = message.lower()
 
